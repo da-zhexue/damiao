@@ -251,7 +251,7 @@ void chassis_feedback_update(const uint8_t leg)
 
 void chassis_rc_update() // WBUS
 {
-    chassis.ctrl.start_flag = chassis.wbus->wbus_data.ch[9] > 0 ? 1 : 0;
+    chassis.ctrl.start_flag = chassis.wbus->wbus_data.ch[9] > 660 ? 1 : 0;
     static uint8_t poweroff = 1;
     if (chassis.ctrl.start_flag)
     {
@@ -271,7 +271,7 @@ void chassis_rc_update() // WBUS
             }
         }
         poweroff = 0;
-        chassis.ctrl.v_set = (fp32)chassis.wbus->wbus_data.ch[1] * RC_V_COE;
+        chassis.ctrl.v_set = (fp32)chassis.wbus->wbus_data.ch[1] * -RC_V_COE;
         chassis.ctrl.x_set += chassis.ctrl.v_set * CHASSIS_CTRL_LOOP * CHASSIS_DELAY_CNT / 1000.0f;
         chassis.ctrl.turn_set += (fp32)chassis.wbus->wbus_data.ch[3] * RC_TURN_COE;
         //chassis.ctrl.roll_set = (fp32)chassis.rc->rc_data.ch0 * RC_ROLL_COE;
